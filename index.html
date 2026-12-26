@@ -1,161 +1,65 @@
 <!DOCTYPE html>
+<!-- Sabang College UG IA MCQ Exam Portal v26 launcher | Generated 2026-12-26 17:09:33 IST -->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="UG MCQ Exam Portal">
-    <meta name="theme-color" content="#0d6efd">
-    <title>UG MCQ Examination Portal — Sabang Sajanikanta Mahavidyalaya</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf2f7">
+  <title>UG IA Examination Portal · v26 — Sabang Sajanikanta Mahavidyalaya</title>
+  <style>
+    * { box-sizing: border-box; }
 
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            background-color: #f4f6f9;
-            overscroll-behavior-y: none;
-            -webkit-overflow-scrolling: touch;
-        }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 1.25rem;
+      display: grid;
+      place-items: center;
+      background: #edf2f7;
+      color: #172a42;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
 
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
+    main {
+      width: min(100%, 37rem);
+      padding: clamp(1.5rem, 6vw, 3rem);
+      border: 1px solid #d6e0eb;
+      border-top: .3rem solid #1755a6;
+      border-radius: .75rem;
+      background: #fff;
+      box-shadow: 0 .7rem 2rem #16315314;
+    }
 
-        #fs-btn {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            z-index: 9999;
-            background-color: #0d6efd;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            padding: 14px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
+    h1 { margin: .45rem 0; line-height: 1.18; font-size: clamp(1.65rem, 5vw, 2.4rem); }
+    .college { margin: 0; font-weight: 650; }
+    .build { margin: .7rem 0 1.55rem; color: #435772; font-size: .875rem; }
 
-        #fs-btn:active {
-            transform: scale(0.95);
-        }
+    .launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: .65rem 1.125rem;
+      border-radius: .4rem;
+      background: #1755a6;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
 
-        .fs-icon {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-
-        #loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: #f4f6f9;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 10000;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #0d6efd;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-        }
-
-        .spinner {
-            border: 4px solid rgba(13, 110, 253, 0.2);
-            border-top: 4px solid #0d6efd;
-            border-radius: 50%;
-            width: 42px;
-            height: 42px;
-            animation: spin 1s linear infinite;
-            margin-bottom: 15px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .message {
-            font-weight: bold;
-            text-align: center;
-            line-height: 1.4;
-            font-size: 1.1rem;
-        }
-    </style>
+    .launch:hover { background: #123f7b; }
+    .launch:focus-visible { outline: 3px solid #172a42; outline-offset: 4px; }
+  </style>
 </head>
 <body>
-    <div id="loader">
-        <div class="spinner"></div>
-        <div class="message">
-            We are preparing your portal...<br>
-            <span style="font-weight: normal; font-size: 0.85em; color: #6c757d;">Please wait a moment</span>
-        </div>
-    </div>
-
-    <iframe
-        id="gas-frame"
-        src="https://script.google.com/macros/s/AKfycby6PNzO0vk5dDukvUr7FObG1kdUw8IPTcgQOvavumCecasnELsZ8iY_CIub2R2lKg8dMQ/exec"
-        allow="fullscreen; clipboard-write"
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-same-origin allow-downloads"
-        onload="hideLoader()">
-    </iframe>
-
-    <button id="fs-btn" title="Fullscreen" aria-label="Enter Fullscreen">
-        <svg class="fs-icon" viewBox="0 0 24 24">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-        </svg>
-    </button>
-
-    <script>
-        function hideLoader() {
-            const loader = document.getElementById('loader');
-            loader.style.opacity = '0';
-            setTimeout(() => {
-                loader.style.visibility = 'hidden';
-            }, 400);
-        }
-
-        const fsBtn = document.getElementById('fs-btn');
-        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-        if (isIOS) fsBtn.style.display = 'none';
-
-        fsBtn.addEventListener('click', () => {
-            const docEl = document.documentElement;
-            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-                if (docEl.requestFullscreen) {
-                    docEl.requestFullscreen().catch(() => {});
-                } else if (docEl.webkitRequestFullscreen) {
-                    docEl.webkitRequestFullscreen();
-                } else if (docEl.msRequestFullscreen) {
-                    docEl.msRequestFullscreen();
-                }
-            }
-        });
-
-        function syncFsButton() {
-            const inFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-            if (inFs) {
-                fsBtn.style.display = 'none';
-            } else if (!isIOS) {
-                fsBtn.style.display = 'flex';
-            }
-        }
-
-        document.addEventListener('fullscreenchange', syncFsButton);
-        document.addEventListener('webkitfullscreenchange', syncFsButton);
-    </script>
+  <main>
+    <header>
+      <p class="college">Sabang Sajanikanta Mahavidyalaya</p>
+      <h1>UG IA Examination Portal</h1>
+      <p class="build">v26 · Generated <time datetime="2026-12-26T17:09:33+05:30">2026-12-26 17:09:33 IST</time></p>
+    </header>
+    <a class="launch" href="https://script.google.com/macros/s/AKfycby6PNzO0vk5dDukvUr7FObG1kdUw8IPTcgQOvavumCecasnELsZ8iY_CIub2R2lKg8dMQ/exec" referrerpolicy="no-referrer">Open Exam Portal</a>
+  </main>
 </body>
 </html>
