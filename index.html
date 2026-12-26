@@ -1,65 +1,204 @@
 <!DOCTYPE html>
-<!-- Sabang College UG IA MCQ Exam Portal v26 launcher | Generated 2026-12-26 17:09:33 IST -->
+<!-- Sabang College UG IA Examination Portal GitHub index v27 | Generated 2026-12-26 17:30:40 IST -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf2f7">
-  <title>UG IA Examination Portal · v26 — Sabang Sajanikanta Mahavidyalaya</title>
-  <style>
-    * { box-sizing: border-box; }
+    <meta charset="UTF-8">
+    
+    <!-- Extremely strict mobile viewport to prevent zooming and mimic a native app -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- iOS Web App Meta Tags for native-like full-screen if added to homescreen -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="UG Examination Portal">
+    <meta name="theme-color" content="#0d6efd">
+    
+    <title>UG IA Examination Portal</title>
+    
+    <style>
+        /* Eradicate all default browser margins, padding, and scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden; /* Locks the parent body from scrolling */
+            background-color: #f4f6f9; /* Matches your portal's background color to hide load flashes */
+            overscroll-behavior-y: none; /* Prevents mobile "pull-to-refresh" bounce on the parent */
+            -webkit-overflow-scrolling: touch;
+        }
 
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
-      padding: 1.25rem;
-      display: grid;
-      place-items: center;
-      background: #edf2f7;
-      color: #172a42;
-      font: 1rem/1.55 system-ui, sans-serif;
-    }
+        /* Force the iframe to behave like a block element filling 100% of the screen */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
 
-    main {
-      width: min(100%, 37rem);
-      padding: clamp(1.5rem, 6vw, 3rem);
-      border: 1px solid #d6e0eb;
-      border-top: .3rem solid #1755a6;
-      border-radius: .75rem;
-      background: #fff;
-      box-shadow: 0 .7rem 2rem #16315314;
-    }
+        .direct-link {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 10001;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            color: #16478c;
+            font: 600 14px/1.4 'Segoe UI', sans-serif;
+        }
 
-    h1 { margin: .45rem 0; line-height: 1.18; font-size: clamp(1.65rem, 5vw, 2.4rem); }
-    .college { margin: 0; font-weight: 650; }
-    .build { margin: .7rem 0 1.55rem; color: #435772; font-size: .875rem; }
+        .direct-link:focus-visible {
+            outline: 2px solid #16478c;
+            outline-offset: 3px;
+        }
 
-    .launch {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 3rem;
-      padding: .65rem 1.125rem;
-      border-radius: .4rem;
-      background: #1755a6;
-      color: #fff;
-      font-weight: 700;
-      text-decoration: none;
-    }
+        /* Styling for the Fullscreen Workaround Button */
+        #fs-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+            background-color: #0d6efd; /* Matches Bootstrap Primary Blue */
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        
+        #fs-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Simple SVG icon for the button */
+        .fs-icon {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
 
-    .launch:hover { background: #123f7b; }
-    .launch:focus-visible { outline: 3px solid #172a42; outline-offset: 4px; }
-  </style>
+        /* Professional Loading Screen */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #f4f6f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #0d6efd;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(13, 110, 253, 0.2);
+            border-top: 4px solid #0d6efd;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .message { font-weight: bold; text-align: center; line-height: 1.4; font-size: 1.1rem; }
+    </style>
 </head>
 <body>
-  <main>
-    <header>
-      <p class="college">Sabang Sajanikanta Mahavidyalaya</p>
-      <h1>UG IA Examination Portal</h1>
-      <p class="build">v26 · Generated <time datetime="2026-12-26T17:09:33+05:30">2026-12-26 17:09:33 IST</time></p>
-    </header>
-    <a class="launch" href="https://script.google.com/macros/s/AKfycby6PNzO0vk5dDukvUr7FObG1kdUw8IPTcgQOvavumCecasnELsZ8iY_CIub2R2lKg8dMQ/exec" referrerpolicy="no-referrer">Open Exam Portal</a>
-  </main>
+
+    <!-- Loading Screen Overlay -->
+    <div id="loader" role="status">
+        <div class="spinner"></div>
+        <div class="message">
+            We are preparing your portal...<br>
+            <span style="font-weight: normal; font-size: 0.85em; color: #6c757d;">Please wait a moment</span>
+        </div>
+    </div>
+
+    <!-- Embedded Google Apps Script Web App -->
+    <iframe 
+        id="gas-frame" title="UG IA Examination Portal"
+        src="https://script.google.com/macros/s/AKfycby6PNzO0vk5dDukvUr7FObG1kdUw8IPTcgQOvavumCecasnELsZ8iY_CIub2R2lKg8dMQ/exec" 
+        allow="fullscreen" 
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-same-origin allow-downloads"
+        onload="hideLoader()">
+    </iframe>
+
+    <a class="direct-link" href="https://script.google.com/macros/s/AKfycby6PNzO0vk5dDukvUr7FObG1kdUw8IPTcgQOvavumCecasnELsZ8iY_CIub2R2lKg8dMQ/exec">Open portal directly</a>
+
+    <!-- Fullscreen Action Button (Icon Only) -->
+    <button id="fs-btn" type="button" title="Fullscreen" aria-label="Fullscreen" style="padding: 14px; border-radius: 50%;">
+        <svg class="fs-icon" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+        </svg>
+    </button>
+
+    <script>
+        // Smoothly hide the loader when the iframe finishes loading
+        function hideLoader() {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.visibility = 'hidden';
+            }, 400); // Matches the CSS transition duration
+        }
+
+        const fsBtn = document.getElementById('fs-btn');
+
+        // iOS Safari does not support the Fullscreen API on standard web pages.
+        // If the user is on an iPhone/iPad, we hide the button automatically.
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        
+        if (isIOS) {
+            fsBtn.style.display = 'none';
+        }
+
+        // Trigger Fullscreen on Android/Desktop when clicked
+        fsBtn.addEventListener('click', () => {
+            const docEl = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(err => console.log(err));
+                } else if (docEl.webkitRequestFullscreen) { /* Safari/Older Chrome */
+                    docEl.webkitRequestFullscreen();
+                } else if (docEl.msRequestFullscreen) { /* IE11 */
+                    docEl.msRequestFullscreen();
+                }
+            }
+        });
+
+        // Hide the button when the device enters fullscreen mode, show it if they exit
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                fsBtn.style.display = 'none'; // Hide when in fullscreen
+            } else {
+                if (!isIOS) fsBtn.style.display = 'flex'; // Show if they swipe down to exit
+            }
+        });
+        
+        // Handle webkit prefix for older Android browsers
+        document.addEventListener('webkitfullscreenchange', () => {
+            if (document.webkitFullscreenElement) {
+                fsBtn.style.display = 'none';
+            } else {
+                if (!isIOS) fsBtn.style.display = 'flex';
+            }
+        });
+    </script>
+
 </body>
 </html>
